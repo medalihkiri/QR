@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #F9F9F9;
+  --color-charcoal: #FFFFFF;
+  --color-ash: #F2F2F2;
+  --color-ghost: #111111;
+  --color-muted: #8A8A8A;
+  --color-crimson: #FF0033;
+  --color-crimson-dim: rgba(255, 0, 51, 0.1);
+  --color-subtle: #E0E0E0;
+
+  --font-editorial: "Clash Display", "Space Grotesk", sans-serif;
+  --font-technical: "JetBrains Mono", monospace;
+
+  --shadow-glow-subtle: 0 0 8px rgba(255, 0, 51, 0.1);
+  --shadow-glow-active: 0 0 12px rgba(255, 0, 51, 0.3);
+
+  --animate-spin-slow: spin 8s linear infinite;
+
+  --radius-subtle: 4px;
+}
+
+@layer base {
+  body {
+    @apply bg-void text-ghost font-editorial antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight uppercase;
+  }
+}
+
+@layer components {
+  .cyber-button {
+    @apply relative px-6 py-4 bg-charcoal border border-subtle transition-all duration-300 ease-in-out flex items-center justify-between gap-4 uppercase font-bold text-sm;
+    box-shadow: var(--shadow-glow-subtle);
+  }
+
+  .cyber-button:hover {
+    @apply border-crimson -translate-y-1;
+    box-shadow: var(--shadow-glow-active);
+  }
+
+  .cyber-button:active {
+    @apply translate-y-0 scale-95;
+  }
+
+  .glass-panel {
+    @apply bg-charcoal/80 backdrop-blur-md border border-subtle p-6;
+  }
+}
+
+/* Custom Utilities for the Swiss Light Aesthetic */
+.text-display-xl {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+}
+
+.text-heading-lg {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.text-data-sm {
+  @apply font-technical text-[0.875rem] uppercase tracking-wider;
+}
+
+.text-micro-xs {
+  @apply font-technical text-[0.75rem] uppercase tracking-widest text-muted;
+}
