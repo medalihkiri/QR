@@ -1,73 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;900&display=swap');
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────
+   DESIGN TOKENS  (Swiss-Meets-Gourmet Fast Casual)
+───────────────────────────────────────────────────────── */
 @theme {
-  --color-void: #F9F9F9;
-  --color-charcoal: #FFFFFF;
-  --color-ash: #F2F2F2;
-  --color-ghost: #111111;
-  --color-muted: #8A8A8A;
-  --color-crimson: #FF0033;
-  --color-crimson-dim: rgba(255, 0, 51, 0.1);
-  --color-subtle: #E0E0E0;
+  /* Palette */
+  --color-chili:        #C8102E;   /* Primary accent — intense chili red */
+  --color-chili-dark:   #9E0C23;   /* Pressed / dark variant */
+  --color-chili-light:  #F5D0D5;   /* Tint for badges / callouts */
+  --color-dough:        #F5F0E8;   /* Background — warm sesame/dough off-white */
+  --color-dough-dark:   #EDE8DF;   /* Slightly darker dough for section headers */
+  --color-charcoal:     #1A1A1A;   /* Deep charcoal heading text */
+  --color-ink:          #2C2C2C;   /* Body text */
+  --color-stone:        #6B6560;   /* Muted / meta text */
+  --color-ghost:        #D4CECC;   /* Dividers, borders */
+  --color-paper:        #FDFAF6;   /* Card / modal surface */
+  --color-inverse:      #FFFFFF;   /* Text on dark surfaces */
+  --color-amber:        #F59E0B;   /* Accent yellow (pictured-with badges) */
 
-  --font-editorial: "Clash Display", "Space Grotesk", sans-serif;
-  --font-technical: "JetBrains Mono", monospace;
+  /* Legacy aliases so nothing breaks */
+  --color-primary:        var(--color-chili);
+  --color-primary-dark:   var(--color-chili-dark);
+  --color-accent-yellow:  var(--color-amber);
+  --color-paper-white:    var(--color-paper);
+  --color-off-white:      var(--color-dough);
+  --color-text-heading:   var(--color-charcoal);
+  --color-text-body:      var(--color-ink);
+  --color-text-muted:     var(--color-stone);
+  --color-text-inverse:   var(--color-inverse);
 
-  --shadow-glow-subtle: 0 0 8px rgba(255, 0, 51, 0.1);
-  --shadow-glow-active: 0 0 12px rgba(255, 0, 51, 0.3);
+  /* Typography */
+  --font-display: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'Space Mono', 'Courier New', monospace;
 
-  --animate-spin-slow: spin 8s linear infinite;
+  /* Spacing */
+  --spacing-xs:  4px;
+  --spacing-sm:  8px;
+  --spacing-md:  16px;
+  --spacing-lg:  24px;
+  --spacing-xl:  32px;
 
-  --radius-subtle: 4px;
+  /* Radii */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-pill: 9999px;
 }
 
+/* ─────────────────────────────────────────────────────────
+   BASE RESET
+───────────────────────────────────────────────────────── */
 @layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Prevents layout shift on modal open */
+    scrollbar-gutter: stable;
+  }
+
   body {
-    @apply bg-void text-ghost font-editorial antialiased;
+    background-color: var(--color-dough-dark);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     margin: 0;
-    min-height: 100vh;
+    padding: 0;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight uppercase;
-  }
-}
-
-@layer components {
-  .cyber-button {
-    @apply relative px-6 py-4 bg-charcoal border border-subtle transition-all duration-300 ease-in-out flex items-center justify-between gap-4 uppercase font-bold text-sm;
-    box-shadow: var(--shadow-glow-subtle);
-  }
-
-  .cyber-button:hover {
-    @apply border-crimson -translate-y-1;
-    box-shadow: var(--shadow-glow-active);
+  /* Strict 420px mobile container — centred on wider screens */
+  #root {
+    max-width: 420px;
+    margin-inline: auto;
+    background-color: var(--color-paper);
+    min-height: 100dvh;
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.12);
+    position: relative;
+    isolation: isolate;
   }
 
-  .cyber-button:active {
-    @apply translate-y-0 scale-95;
-  }
-
-  .glass-panel {
-    @apply bg-charcoal/80 backdrop-blur-md border border-subtle p-6;
+  /* Scrollbar suppression */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
-/* Custom Utilities for the Swiss Light Aesthetic */
-.text-display-xl {
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  line-height: 1;
+/* ─────────────────────────────────────────────────────────
+   GLOBAL UTILITIES
+───────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Typography helpers */
+  .font-display { font-family: var(--font-display); }
+  .font-body    { font-family: var(--font-body); }
+  .font-mono    { font-family: var(--font-mono); }
+
+  /* Touch press state — replaces hover for mobile UX */
+  .press-scale {
+    transition: transform 80ms ease, opacity 80ms ease;
+  }
+  .press-scale:active {
+    transform: scale(0.97);
+    opacity: 0.88;
+  }
+
+  /* Horizontal native snap scroll */
+  .snap-scroll-x {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .snap-scroll-x > * {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
 }
 
-.text-heading-lg {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  line-height: 1.1;
+/* ─────────────────────────────────────────────────────────
+   NEWS TICKER  (pure CSS, no JS)
+───────────────────────────────────────────────────────── */
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-.text-data-sm {
-  @apply font-technical text-[0.875rem] uppercase tracking-wider;
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 28s linear infinite;
+  will-change: transform;
 }
 
-.text-micro-xs {
-  @apply font-technical text-[0.75rem] uppercase tracking-widest text-muted;
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─────────────────────────────────────────────────────────
+   SPOTLIGHT CARD gradient overlay
+───────────────────────────────────────────────────────── */
+.spotlight-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(26, 26, 26, 0.85) 0%,
+    rgba(26, 26, 26, 0.35) 50%,
+    transparent 100%
+  );
 }

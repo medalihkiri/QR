@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, useAnimation } from 'framer-motion';
-import { ChevronLeft, Phone, Trophy } from 'lucide-react';
+import { ChevronLeft, Trophy } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { MockDB } from '../lib/MockDB';
 import type { User } from '../lib/MockDB';
 import { CyberButton } from '../components/CyberButton';
 import confetti from 'canvas-confetti';
 
-const SEGMENTS = ["Free Coffee", "5% Discount", "Try Again", "Bonus Snack", "Free Dessert"];
+const SEGMENTS = ["Café Gratuit", "Rien", "Rien", "Rien", "-10%", "Rien", "Rien", "Rien"];
 
 export const SpinPage = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -32,13 +32,12 @@ export const SpinPage = () => {
   const spinWheel = async () => {
     if (!user || isSpinning) return;
 
-    // Check if already spun today (mock logic)
     const spins = MockDB.getSpins(user.id);
     const today = new Date().toDateString();
     const alreadySpun = spins.some(s => new Date(s.timestamp).toDateString() === today);
 
     if (alreadySpun) {
-      alert("You've already spun today! Come back tomorrow.");
+      alert("Vous avez déjà joué aujourd'hui ! Revenez demain.");
       return;
     }
 
@@ -58,38 +57,55 @@ export const SpinPage = () => {
     setResult(winningSegment);
     MockDB.addSpin(user.id, winningSegment);
 
-    if (winningSegment !== "Try Again") {
+    if (winningSegment !== "Retentez") {
       confetti({
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#FF0033', '#111111', '#FFFFFF']
+        colors: ['#C8102E', '#1A1A1A', '#FFFFFF']
       });
     }
   };
 
+  // Header part with back button
+  const PageHeader = () => (
+    <div className="w-full flex justify-between items-center bg-charcoal text-inverse p-4 border-b-4 border-chili">
+      <button 
+        onClick={() => navigate(-1)} 
+        className="press-scale w-10 h-10 flex items-center justify-center bg-stone/20 rounded-full"
+      >
+        <ChevronLeft size={20} />
+      </button>
+      {user && <div className="font-mono text-xs uppercase tracking-widest text-chili font-bold">{user.phone}</div>}
+    </div>
+  );
+
   if (!user) {
     return (
-      <div className="p-8 flex flex-col h-full bg-void">
-        <button onClick={() => navigate(-1)} className="mb-8 w-10 h-10 flex items-center justify-center bg-charcoal border border-ash rounded-full">
-          <ChevronLeft size={20} />
-        </button>
-        <div className="flex-grow flex flex-col items-center justify-center">
-          <div className="w-16 h-16 bg-crimson-dim text-crimson rounded-full flex items-center justify-center mb-6">
-            <Phone size={24} />
+      <div className="w-full min-h-screen bg-dough bg-grain">
+        <PageHeader />
+        
+        <div style={{ width: '100%', maxWidth: 384, margin: '48px auto 0', padding: 32 }}>
+          <div className="w-16 h-16 bg-chili text-inverse rounded-full flex items-center justify-center mb-6 shadow-md shadow-chili/30 mx-auto">
+             {/* Note: I'm using an SVG here assuming Phone icon imports correctly, but fallback to raw svg since lucide imports were occasionally problematic */}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
           </div>
-          <h2 className="text-2xl mb-2">Member Access</h2>
-          <p className="text-muted text-sm text-center mb-8">Enter your phone number to spin and win exclusive rewards.</p>
-          <form onSubmit={handlePhoneSubmit} className="w-full space-y-4">
+          
+          <h2 className="font-display font-bold text-3xl mb-2 text-charcoal uppercase leading-none">Connexion</h2>
+          <p className="font-mono text-stone text-[11px] text-center mb-8 uppercase tracking-widest leading-relaxed">
+            Entrez votre numéro pour tenter<br/>votre chance aujourd'hui.
+          </p>
+          
+          <form onSubmit={handlePhoneSubmit} className="w-full max-w-xs space-y-4">
             <input
               type="tel"
               placeholder="+216 -- --- ---"
               required
-              className="w-full bg-charcoal border border-ash p-4 font-technical text-center focus:outline-none focus:border-crimson transition-colors"
+              className="w-full bg-paper border-2 border-ghost p-4 font-mono text-center text-charcoal focus:outline-none focus:border-chili focus:ring-1 focus:ring-chili transition-colors rounded-none placeholder:text-stone/50"
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
             />
-            <CyberButton>Access Wheel</CyberButton>
+            <CyberButton variant="primary">Se Connecter</CyberButton>
           </form>
         </div>
       </div>
@@ -97,60 +113,75 @@ export const SpinPage = () => {
   }
 
   return (
-    <div className="p-8 flex flex-col items-center min-h-[80vh] bg-void">
-      <div className="w-full flex justify-between items-center mb-12">
-        <button onClick={() => navigate(-1)} className="p-2 hover:bg-ash transition-colors">
-          <ChevronLeft size={20} />
-        </button>
-        <div className="text-data-sm text-crimson font-bold">{user.phone}</div>
-      </div>
+    <div className="w-full min-h-screen bg-dough bg-grain">
+      <PageHeader />
 
-      <h2 className="text-display-xl leading-none text-center mb-12">SPIN<br/>& WIN</h2>
+      <div style={{ width: '100%', maxWidth: 384, margin: '32px auto 0', padding: 32 }}>
+        <div className="text-center mb-10 w-full border-b-2 border-ghost pb-6">
+          <p className="font-mono text-chili text-[10px] font-bold uppercase tracking-widest mb-2">Tentez votre chance</p>
+          <h2 className="font-display font-bold text-5xl leading-none text-charcoal uppercase">Roue<br/>Des Prix</h2>
+        </div>
 
-      <div className="relative w-72 h-72 mb-12">
-        {/* Wheel Pointer */}
-        <div className="absolute top-[-10px] left-1/2 -translate-x-1/2 z-10 w-4 h-8 bg-crimson clip-path-triangle" />
-        
-        <motion.div
-          animate={controls}
-          className="w-full h-full rounded-full border-4 border-ghost overflow-hidden relative"
-          style={{ 
-            background: 'conic-gradient(#FFFFFF 0deg 72deg, #F2F2F2 72deg 144deg, #FFFFFF 144deg 216deg, #F2F2F2 216deg 288deg, #FFFFFF 288deg 360deg)' 
-          }}
-        >
-          {SEGMENTS.map((seg, i) => (
-            <div
-              key={i}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full text-center flex items-center justify-center"
-              style={{ transform: `translate(-50%, -50%) rotate(${i * 72 + 36}deg)` }}
-            >
-              <span className="mb-24 text-[10px] uppercase font-bold tracking-tighter whitespace-nowrap">{seg}</span>
+        <div className="relative w-[280px] h-[280px] mb-12 mx-auto">
+          {/* Wheel Pointer */}
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[10px] border-r-[10px] border-t-[16px] border-l-transparent border-r-transparent border-t-chili drop-shadow-md" />
+          
+          <motion.div
+            animate={controls}
+            className="w-full h-full rounded-full border-8 border-charcoal overflow-hidden relative shadow-xl"
+            style={{ 
+              background: 'conic-gradient(var(--color-chili) 0deg 45deg, var(--color-dough-dark) 45deg 90deg, var(--color-paper) 90deg 135deg, var(--color-dough-dark) 135deg 180deg, var(--color-chili) 180deg 225deg, var(--color-dough-dark) 225deg 270deg, var(--color-paper) 270deg 315deg, var(--color-dough-dark) 315deg 360deg)' 
+            }}
+          >
+            {SEGMENTS.map((seg, i) => {
+              const isPrize = seg !== "Rien";
+              return (
+                <div
+                  key={i}
+                  className={`absolute top-1/2 left-1/2 font-display font-bold flex items-center ${isPrize ? 'text-inverse' : 'text-charcoal'}`}
+                  style={{
+                    width: '140px',
+                    paddingLeft: '40px', // Prevents overlap with center peg
+                    transformOrigin: '0% 50%',
+                    transform: `translate(0, -50%) rotate(${i * 45 + 22.5 - 90}deg)`
+                  }}
+                >
+                  <span className="text-[13px] uppercase tracking-wide whitespace-nowrap drop-shadow-sm select-none" style={{ letterSpacing: '0.04em' }}>{seg}</span>
+                </div>
+                );
+              })}
+            {/* Center peg */}
+            <div className="absolute inset-0 flex items-center justify-center">
+               <div className="w-12 h-12 bg-chili rounded-full border-4 border-charcoal z-20 shadow-inner flex items-center justify-center">
+                 <div className="w-3 h-3 bg-paper rounded-full" />
+               </div>
             </div>
-          ))}
-          <div className="absolute inset-0 flex items-center justify-center">
-             <div className="w-12 h-12 bg-ghost rounded-full border-4 border-void z-20" />
-          </div>
-        </motion.div>
-      </div>
+          </motion.div>
+        </div>
 
-      {result ? (
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center"
-        >
-          <div className="flex items-center justify-center gap-2 mb-2 text-crimson">
-            <Trophy size={20} />
-            <span className="font-bold uppercase tracking-widest">{result === "Try Again" ? "Unlucky!" : "Winner!"}</span>
-          </div>
-          <h3 className="text-2xl mb-6 uppercase">{result}</h3>
-          <CyberButton onClick={() => setResult(null)} variant="secondary">Done</CyberButton>
-        </motion.div>
-      ) : (
-        <CyberButton onClick={spinWheel} disabled={isSpinning}>
-          {isSpinning ? "Spinning..." : "Push to Spin"}
-        </CyberButton>
-      )}
+        <div className="w-full mt-10">
+          {result ? (
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center bg-paper p-6 border-2 border-ghost shadow-sm"
+            >
+              <div className="flex items-center justify-center gap-2 mb-2 text-chili">
+                <Trophy size={18} strokeWidth={2.5} />
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest">
+                  {result === "Retentez" ? "Pas de chance !" : "Félicitations !"}
+                </span>
+              </div>
+              <h3 className="font-display font-bold text-3xl mb-6 text-charcoal uppercase leading-none">{result}</h3>
+              <CyberButton onClick={() => setResult(null)} variant="outline">Continuer</CyberButton>
+            </motion.div>
+          ) : (
+             <CyberButton onClick={spinWheel} disabled={isSpinning}>
+               {isSpinning ? "Tourne..." : "Tourner la roue"}
+             </CyberButton>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

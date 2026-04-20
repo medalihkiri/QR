@@ -1,106 +1,142 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MockDB, CATEGORIES } from '../lib/MockDB';
-import type { Product } from '../lib/MockDB';
-import { ChevronLeft, ShoppingCart, Star } from 'lucide-react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { cn } from '../lib/utils';
+import { ChevronLeft } from 'lucide-react';
+import { NewsTicker } from '../components/menu/NewsTicker';
+import { SpotlightCarousel } from '../components/menu/SpotlightCarousel';
+
+import { HeroMenuItem } from '../components/menu/HeroMenuItem';
+import { StandardMenuItem } from '../components/menu/StandardMenuItem';
+import { TextOnlyMenuItem } from '../components/menu/TextOnlyMenuItem';
+import { InlineCalloutBanner } from '../components/menu/InlineCalloutBanner';
+import { ProductModal, type ProductData } from '../components/menu/ProductModal';
+import { CyberButton } from '../components/CyberButton';
+import { MENU_DATA, type MenuItemData } from '../data/menu';
 
 export const MenuPage = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState('all');
   const navigate = useNavigate();
+  const [selectedProduct, setSelectedProduct] = useState<ProductData | null>(null);
 
-  useEffect(() => {
-    MockDB.getProducts().then(setProducts);
-  }, []);
-
-  const filteredProducts = selectedCategory === 'all' 
-    ? products 
-    : products.filter(p => p.category.toLowerCase() === selectedCategory.toLowerCase());
-
-  const spotlightProducts = products.filter(p => p.promo_flag).slice(0, 3);
+  const handleProductClick = (item: MenuItemData) => {
+    if (item.type === 'hero' || item.type === 'standard') {
+      setSelectedProduct({
+        title: item.title!,
+        price: item.price!,
+        description: item.description || '',
+        comboPrice: item.comboPrice,
+        comboName: item.comboName,
+        images: item.images || (item.imageUrl ? [item.imageUrl] : []),
+      });
+    }
+  };
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Spotlight Carousel */}
-      <div className="p-6">
-        <div className="flex items-center gap-2 mb-4">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 hover:bg-ash rounded-full transition-colors">
-            <ChevronLeft size={20} />
-          </button>
-          <h2 className="text-xl">Spotlight</h2>
-        </div>
-        
-        <div className="flex gap-4 overflow-x-auto pb-4 no-scrollbar snap-x">
-          {spotlightProducts.map((product) => (
-            <motion.div 
-              key={product.id}
-              className="min-w-[280px] h-[180px] bg-void border border-ash relative overflow-hidden snap-center group"
-              whileHover={{ borderColor: '#FF0033' }}
-            >
-              <img src={product.image_url} alt={product.name} className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <div className="flex items-center gap-2 mb-1">
-                  <Star size={12} className="text-crimson fill-crimson" />
-                  <span className="text-micro-xs text-crimson font-bold">{product.promo_text}</span>
-                </div>
-                <h3 className="text-lg leading-tight">{product.name}</h3>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <div className="w-full min-h-screen bg-paper relative">
 
-      {/* Category Tabs */}
-      <div className="px-6 flex gap-2 overflow-x-auto no-scrollbar border-b border-ash mb-6">
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            onClick={() => setSelectedCategory(cat.id)}
-            className={cn(
-              "py-3 px-4 text-data-sm flex items-center gap-2 whitespace-nowrap transition-all border-b-2",
-              selectedCategory === cat.id ? "border-crimson text-ghost" : "border-transparent text-muted"
-            )}
+      {/* ── 1. News Ticker ─────────────────────────────── */}
+      <NewsTicker />
+
+
+      {/* ── 3. Spotlight Carousel ──────────────────────── */}
+      <SpotlightCarousel />
+
+      {/* ── 4. Menu Sections ───────────────────────────── */}
+      {MENU_DATA.map((category, index) => (
+        <section key={category.id} id={category.id}>
+          {/* Section header */}
+          <div
+            className="px-4 py-4 bg-dough border-b-2 border-ghost"
+            style={{ borderTop: index > 0 ? '4px solid var(--color-ghost)' : 'none' }}
           >
-            <span>{cat.icon}</span>
-            {cat.name}
-          </button>
-        ))}
+            <h2
+              className="font-display font-bold uppercase text-charcoal leading-none"
+              style={{
+                fontSize: index === 0 ? 'clamp(2rem, 9vw, 2.8rem)' : 'clamp(1.4rem, 6vw, 1.9rem)',
+                lineHeight: 0.9,
+                letterSpacing: '-0.01em',
+              }}
+            >
+              {category.title}
+            </h2>
+            {category.subtitle && (
+              <p
+                className="font-mono text-stone uppercase mt-2"
+                style={{ fontSize: 10, letterSpacing: '0.18em' }}
+              >
+                {category.subtitle}
+              </p>
+            )}
+          </div>
+
+          {/* Items */}
+          {category.items.map((item) => {
+            if (item.type === 'hero') {
+              return (
+                <HeroMenuItem
+                  key={item.id}
+                  title={item.title!}
+                  price={item.price!}
+                  imageUrl={item.imageUrl!}
+                  picturedWith={item.picturedWith}
+                  picturedWithPrice={item.picturedWithPrice}
+                  onClick={() => handleProductClick(item)}
+                />
+              );
+            }
+            if (item.type === 'standard') {
+              return (
+                <StandardMenuItem
+                  key={item.id}
+                  title={item.title!}
+                  description={item.description!}
+                  imageUrl={item.imageUrl!}
+                  aLaCartePrice={item.aLaCartePrice!}
+                  comboPrice={item.comboPrice!}
+                  comboName={item.comboName}
+                  onClick={() => handleProductClick(item)}
+                />
+              );
+            }
+            if (item.type === 'text-only') {
+              return (
+                <TextOnlyMenuItem
+                  key={item.id}
+                  title={item.title!}
+                  description={item.description!}
+                  price={item.price!}
+                />
+              );
+            }
+            if (item.type === 'callout') {
+              return (
+                <InlineCalloutBanner
+                  key={item.id}
+                  message={item.message!}
+                  highlightedText={item.highlightedText!}
+                  icon={item.icon}
+                />
+              );
+            }
+            return null;
+          })}
+        </section>
+      ))}
+
+      {/* Retour Accueil */}
+      <div className="px-6 py-10 flex justify-center bg-paper border-t-2 border-ghost">
+        <CyberButton variant="outline" onClick={() => navigate('/')} fullWidth={false}>
+          <div className="flex items-center gap-2">
+            <ChevronLeft size={18} strokeWidth={2.5} />
+            <span className="font-display font-bold uppercase tracking-wider text-sm mt-0.5">Retour à l'accueil</span>
+          </div>
+        </CyberButton>
       </div>
 
-      {/* Product Grid */}
-      <div className="px-6 grid grid-cols-2 gap-4 pb-12">
-        <AnimatePresence mode="popLayout">
-          {filteredProducts.map((product) => (
-            <motion.div
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              key={product.id}
-              className="bg-charcoal border border-ash p-3 flex flex-col group cursor-pointer hover:border-crimson transition-colors"
-            >
-              <div className="aspect-square bg-void mb-3 overflow-hidden relative">
-                <img src={product.image_url} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                {product.promo_flag && (
-                  <div className="absolute top-2 right-2 bg-crimson text-charcoal text-[10px] font-bold px-1.5 py-0.5 uppercase">
-                    PROMO
-                  </div>
-                )}
-              </div>
-              <h4 className="text-sm mb-1 truncate">{product.name}</h4>
-              <div className="flex justify-between items-center mt-auto">
-                <span className="text-data-sm text-crimson font-bold">${product.price.toFixed(2)}</span>
-                <button className="p-1.5 bg-ash hover:bg-crimson hover:text-charcoal transition-colors">
-                  <ShoppingCart size={14} />
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
+      {/* Product detail modal */}
+      <ProductModal
+        isOpen={selectedProduct !== null}
+        onClose={() => setSelectedProduct(null)}
+        product={selectedProduct}
+      />
     </div>
   );
 };
