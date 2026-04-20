@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { UtensilsCrossed, RotateCcw, Stamp } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { UtensilsCrossed, RotateCcw, Stamp, QrCode, X } from 'lucide-react';
 
 interface NavCardProps {
   icon: React.ReactNode;
@@ -16,8 +17,8 @@ const NavCard = ({ icon, label, sub, onClick, primary }: NavCardProps) => (
     onClick={onClick}
     className="press-scale w-full text-left flex items-center gap-5 border-b-2 border-ghost"
     style={{
-      minHeight: 80,
-      padding: '18px 20px',
+      minHeight: 70,
+      padding: '12px 20px',
       background: primary ? 'var(--color-chili)' : 'var(--color-paper)',
       borderBottom: '2px solid var(--color-ghost)',
     }}
@@ -72,14 +73,16 @@ const NavCard = ({ icon, label, sub, onClick, primary }: NavCardProps) => (
 
 export const LandingPage = () => {
   const navigate = useNavigate();
+  const [isQrOpen, setIsQrOpen] = useState(false);
 
   return (
+    <>
     <div className="w-full flex flex-col" style={{ minHeight: '80vh' }}>
 
       {/* ── Hero identity block ─────────────────────── */}
       <div
         style={{
-          padding: '52px 24px 40px',
+          padding: '32px 24px 20px',
           background: 'var(--color-charcoal)',
           borderBottom: '4px solid var(--color-chili)',
         }}
@@ -151,35 +154,67 @@ export const LandingPage = () => {
           sub="5 visites = 1 cadeau offert"
           onClick={() => navigate('/fidelite')}
         />
+        <NavCard
+          icon={<QrCode size={22} />}
+          label="Partager le QR"
+          sub="Scanner & Partager"
+          onClick={() => setIsQrOpen(true)}
+        />
       </motion.div>
-
-      {/* ── Bottom marquee strip ─────────────────── */}
-      <div
-        className="overflow-hidden bg-chili"
-        style={{ minHeight: 32 }}
-        aria-hidden="true"
-      >
-        <div className="ticker-track py-[7px]">
-          {[
-            '🔥 Ouvert 7j/7',
-            '⭐ Fricassé maison',
-            '🌶️ Harissa maison',
-            '📍 Tunis · Sfax · Sousse',
-            '🔥 Ouvert 7j/7',
-            '⭐ Fricassé maison',
-            '🌶️ Harissa maison',
-            '📍 Tunis · Sfax · Sousse',
-          ].map((item, i) => (
-            <span
-              key={i}
-              className="font-mono text-inverse font-bold uppercase tracking-widest px-8 whitespace-nowrap"
-              style={{ fontSize: 10 }}
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
     </div>
+
+      <AnimatePresence>
+        {isQrOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-6"
+            style={{ background: 'rgba(26,26,26,0.85)', backdropFilter: 'blur(5px)' }}
+            onClick={() => setIsQrOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 10 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 10 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className="w-full max-w-[360px] bg-paper flex flex-col justify-center relative overflow-hidden shadow-2xl border-4 border-charcoal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setIsQrOpen(false)}
+                aria-label="Fermer"
+                className="press-scale absolute top-3 right-3 z-20 flex items-center justify-center bg-paper border-2 border-ghost"
+                style={{ width: 44, height: 44, borderRadius: 9999 }}
+              >
+                <X size={20} color="var(--color-charcoal)" strokeWidth={2.5} />
+              </button>
+
+              <div className="px-5 pt-8 pb-8 flex flex-col items-center">
+                <h3 className="font-display font-bold text-3xl uppercase text-charcoal mb-1">
+                  Scanner
+                </h3>
+                <p className="font-mono text-chili text-[10px] font-bold uppercase tracking-widest text-center mb-6">
+                  Partager Nocta
+                </p>
+
+                <div className="w-full aspect-square bg-white border-2 border-ghost p-1.5 flex items-center justify-center overflow-hidden">
+                  {/* The QR code image should be placed in the /public folder and named qr-code.png */}
+                  <img 
+                    src="/qr-code.png" 
+                    alt="QR Code Nocta" 
+                    className="w-full h-full object-contain"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDRjZWNjIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iMiIgcnk9IjIiLz48bGluZSB4MT0iOSIgeTE9IjkiIHgyPSIxNSIgeTI9IjE1Ii8+PGxpbmUgeDE9IjE1IiB5MT0iOSIgeDI9IjkiIHkyPSIxNSIvPjwvc3ZnPg=='; // fallback cross
+                    }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };

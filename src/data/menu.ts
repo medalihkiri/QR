@@ -47,7 +47,7 @@ export const MENU_DATA: MenuCategoryData[] = [
       {
         id: 'fricasse-royal',
         type: 'hero',
-        title: 'Le Fricassé Royal',
+        title: 'Le Sandwich Royal',
         price: 14.500,
         imageUrl:
           'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=800',
