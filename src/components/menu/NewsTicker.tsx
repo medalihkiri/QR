@@ -4,7 +4,7 @@
  */
 
 const TICKER_ITEMS = [
-  '🔥  Spécial du jour : Le Fricassé Royal — Quantités limitées',
+  '🔥  Spécial du jour : Le Sandwich Royal — Quantités limitées',
   '⚡  Transformez votre sandwich en DOUBLE pour seulement +4 DT',
   '🧃  Citronnade maison à volonté avec tout menu',
   '⭐  Fait maison · Jamais congelé · Toujours croustillant',

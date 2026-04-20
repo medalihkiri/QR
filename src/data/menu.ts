@@ -54,7 +54,7 @@ export const MENU_DATA: MenuCategoryData[] = [
         picturedWith: 'Frites Maison',
         picturedWithPrice: 5.000,
         description:
-          "Notre fricassé signature. Brioche dorée à l'huile d'olive, thon de qualité, harissa maison, olives marinées, câpres, œuf dur et pomme de terre. Servi avec nos frites croustillantes.",
+          "Notre sandwich signature. Brioche dorée à l'huile d'olive, thon de qualité, harissa maison, olives marinées, câpres, œuf dur et pomme de terre. Servi avec nos frites croustillantes.",
         images: [
           'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=800',
           'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=800',
@@ -72,7 +72,7 @@ export const MENU_DATA: MenuCategoryData[] = [
         price: 16.000,
         aLaCartePrice: 16.000,
         comboPrice: 20.500,
-        comboName: 'Menu Complet',
+        comboName: '+Frites +Boisson',
         images: [
           'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=800',
           'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&q=80&w=800',
@@ -89,7 +89,7 @@ export const MENU_DATA: MenuCategoryData[] = [
         price: 12.500,
         aLaCartePrice: 12.500,
         comboPrice: 17.000,
-        comboName: 'Menu Complet',
+        comboName: '+Frites +Boisson',
         images: [
           'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=800',
           'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=800',

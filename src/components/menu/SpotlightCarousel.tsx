@@ -13,7 +13,7 @@ const SPOTLIGHT_DATA: SpotlightItem[] = [
   {
     id: 'spotlight-1',
     label: "COUP DE CŒUR DU CHEF · AUJOURD'HUI",
-    title: 'Le\nFricassé\nRoyal',
+    title: 'Le\nSandwich\nRoyal',
     sub: 'À PARTIR DE 14,500 DT',
     imageUrl:
       'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=800',
@@ -23,7 +23,7 @@ const SPOTLIGHT_DATA: SpotlightItem[] = [
     id: 'spotlight-2',
     label: 'NOUVEAU',
     title: 'Merguez\nGrillé\nMaison',
-    sub: 'À PARTIR DE 16,000 DT · EN MENU COMPLET',
+    sub: 'À PARTIR DE 16,000 DT · +FRITES +BOISSON',
     imageUrl:
       'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=800',
     badge: '⭐ Nouveau',
