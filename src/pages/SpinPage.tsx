@@ -82,31 +82,43 @@ export const SpinPage = () => {
 
   if (!user) {
     return (
-      <div className="w-full min-h-screen bg-dough bg-grain">
+      <div className="w-full min-h-screen bg-dough bg-grain flex flex-col">
         <PageHeader />
         
-        <div style={{ width: '100%', maxWidth: 384, margin: '48px auto 0', padding: 32 }}>
-          <div className="w-16 h-16 bg-chili text-inverse rounded-full flex items-center justify-center mb-6 shadow-md shadow-chili/30 mx-auto">
-             {/* Note: I'm using an SVG here assuming Phone icon imports correctly, but fallback to raw svg since lucide imports were occasionally problematic */}
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
+          <motion.div 
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="w-20 h-20 bg-chili text-inverse rounded-full flex items-center justify-center mb-10 shadow-xl shadow-chili/20"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          </motion.div>
+          
+          <div className="max-w-xs w-full">
+            <h2 className="font-display font-bold text-4xl mb-4 text-charcoal uppercase leading-none tracking-tight">Tentez<br/>Votre Chance</h2>
+            <p className="font-mono text-stone text-[10px] mb-12 uppercase tracking-[0.2em] leading-relaxed opacity-70">
+              Un cadeau par jour à gagner.<br/>Entrez votre numéro pour tenter.
+            </p>
+            
+            <form onSubmit={handlePhoneSubmit} className="space-y-4">
+              <div className="relative group">
+                <input
+                  type="tel"
+                  placeholder="2X XXX XXX"
+                  required
+                  className="w-full bg-paper border-2 border-ghost p-5 font-mono text-center text-xl text-charcoal focus:outline-none focus:border-chili focus:ring-0 transition-all rounded-none placeholder:text-stone/30 shadow-inner"
+                  value={phoneInput}
+                  onChange={(e) => setPhoneInput(e.target.value)}
+                />
+                <div className="absolute inset-0 border-b-4 border-chili scale-x-0 group-focus-within:scale-x-100 transition-transform origin-center" />
+              </div>
+              <CyberButton variant="primary" className="py-6">Lancer la roue</CyberButton>
+            </form>
+            
+            <p className="mt-8 font-mono text-[9px] uppercase tracking-widest text-stone/50">
+              * 1 participation par jour maximum
+            </p>
           </div>
-          
-          <h2 className="font-display font-bold text-3xl mb-2 text-charcoal uppercase leading-none">Connexion</h2>
-          <p className="font-mono text-stone text-[11px] text-center mb-8 uppercase tracking-widest leading-relaxed">
-            Entrez votre numéro pour tenter<br/>votre chance aujourd'hui.
-          </p>
-          
-          <form onSubmit={handlePhoneSubmit} className="w-full max-w-xs space-y-4">
-            <input
-              type="tel"
-              placeholder="+216 -- --- ---"
-              required
-              className="w-full bg-paper border-2 border-ghost p-4 font-mono text-center text-charcoal focus:outline-none focus:border-chili focus:ring-1 focus:ring-chili transition-colors rounded-none placeholder:text-stone/50"
-              value={phoneInput}
-              onChange={(e) => setPhoneInput(e.target.value)}
-            />
-            <CyberButton variant="primary">Se Connecter</CyberButton>
-          </form>
         </div>
       </div>
     );
