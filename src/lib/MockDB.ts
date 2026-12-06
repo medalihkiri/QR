@@ -6,14 +6,20 @@ export interface User {
 export interface Product {
   id: string;
   name: string;
+  name_ar: string;
   category: string;
+  category_ar: string;
   price: number;
+  badge?: 'bestseller' | 'chefs_pick' | 'new' | null; // F&B conversion badge
   promo_flag: boolean;
   promo_text?: string;
+  promo_text_ar?: string;
   image_url: string;
-  images: string[];            // gallery (first = hero)
+  images: string[];
   description: string;
+  description_ar: string;
   tags?: string[];
+  tags_ar?: string[];
 }
 
 export interface SpinResult {
@@ -33,10 +39,14 @@ const PRODUCTS: Product[] = [
   {
     id: '1',
     name: 'Nocta Cold Brew',
+    name_ar: 'كولد برو نوكتا',
     category: 'Coffee',
+    category_ar: 'قهوة',
     price: 6.5,
+    badge: 'bestseller',
     promo_flag: true,
     promo_text: 'Best Seller',
+    promo_text_ar: 'الأكثر مبيعاً',
     image_url: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80',
     images: [
       'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80',
@@ -44,14 +54,20 @@ const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80',
     ],
     description:
-      'Slow-steeped for 18 hours in small batches, our Cold Brew delivers a silky, full-bodied coffee hit with zero bitterness. Served over hand-cracked ice with your choice of oat or whole milk.',
+      'Slow-steeped 18 hours in small batches. Silky, full-bodied, zero bitterness. Served over hand-cracked ice with oat or whole milk.',
+    description_ar:
+      'منقوع ببطء ١٨ ساعة على دفعات صغيرة. نكهة حريرية وقوية بدون أي مرارة. يُقدم على ثلج مجروش يدوياً مع حليب الشوفان أو الحليب الكامل.',
     tags: ['cold', 'smooth', '18h steep'],
+    tags_ar: ['بارد', 'سلس', 'نقع ١٨ ساعة'],
   },
   {
     id: '2',
     name: 'Swiss Flat White',
+    name_ar: 'فلات وايت سويسري',
     category: 'Coffee',
+    category_ar: 'قهوة',
     price: 5.5,
+    badge: 'chefs_pick',
     promo_flag: false,
     image_url: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&q=80',
     images: [
@@ -60,16 +76,23 @@ const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80',
     ],
     description:
-      'A double-shot ristretto softened with velvety microfoam. The ratio is everything — precise, bold, and dangerously drinkable. The flat white done exactly right.',
+      'Double-shot ristretto with silky microfoam. Precise ratio, bold, dangerously drinkable — the flat white done right.',
+    description_ar:
+      'ريستريتو مزدوج مع رغوة مخملية ناعمة. توازن دقيق بين القوة والسلاسة — الفلات وايت كما يجب أن يكون.',
     tags: ['ristretto', 'hot', 'creamy'],
+    tags_ar: ['ريستريتو', 'ساخن', 'كريمي'],
   },
   {
     id: '3',
     name: 'Crimson Tart',
+    name_ar: 'تارت القرمزي',
     category: 'Dessert',
+    category_ar: 'حلويات',
     price: 8.0,
+    badge: null,
     promo_flag: true,
     promo_text: 'Limited',
+    promo_text_ar: 'محدود',
     image_url: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80',
     images: [
       'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80',
@@ -77,14 +100,20 @@ const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600&q=80',
     ],
     description:
-      'A hand-pressed butter crust filled with seasonal wild berries and a whisper of rose. Topped with a burnished honey glaze and crushed pistachios. Limited to 12 daily.',
+      'Hand-pressed butter crust, seasonal wild berries, a whisper of rose, burnished honey glaze and crushed pistachios. 12 daily.',
+    description_ar:
+      'عجينة زبدة يدوية مع توت بري موسمي ولمسة من الورد، مغطاة بقطرات العسل والفستق. فقط ١٢ قطعة يومياً.',
     tags: ['seasonal', 'gluten', 'handmade'],
+    tags_ar: ['موسمي', 'غلوتين', 'محضر يدوياً'],
   },
   {
     id: '4',
     name: 'Avocado Noir Toast',
+    name_ar: 'توست أفوكادو نوار',
     category: 'Brunch',
+    category_ar: 'فطور متأخر',
     price: 14.0,
+    badge: 'new',
     promo_flag: false,
     image_url: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80',
     images: [
@@ -93,14 +122,20 @@ const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80',
     ],
     description:
-      'Charcoal sourdough from our bakery partner, smashed with Hass avocado, a soft-poached egg, microgreens, everything-bagel seasoning, and a drizzle of chili oil. Brunch perfected.',
+      'Charcoal sourdough from our bakery partner, smashed Hass avocado, soft-poached egg, microgreens, everything-bagel seasoning, chili oil. Brunch perfected.',
+    description_ar:
+      'خبز ساوردو بالفحم، أفوكادو هاس، بيضة مسلوقة، خضروات دقيقة، توابل البيغل وزيت فلفل حار. الفطور المثالي.',
     tags: ['vegan option', 'egg', 'sourdough'],
+    tags_ar: ['خيار نباتي', 'بيض', 'ساوردو'],
   },
   {
     id: '5',
     name: 'Cyber Matcha',
+    name_ar: 'ماتشا سايبر',
     category: 'Tea',
+    category_ar: 'شاي',
     price: 7.0,
+    badge: null,
     promo_flag: false,
     image_url: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600&q=80',
     images: [
@@ -109,14 +144,20 @@ const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80',
     ],
     description:
-      'Ceremonial-grade Japanese matcha whisked to a smooth froth and layered over cold oat milk. A clean, focused energy with earthy depth — no crash, all clarity.',
-    tags: ['vegan', 'ceremonial grade', 'iced'],
+      'Ceremonial-grade Japanese matcha whisked to froth, layered over cold oat milk. Clean energy, no crash, all clarity.',
+    description_ar:
+      'ماتشا يابانية فاخرة مخفوقة حتى الرغوة، فوق حليب الشوفان البارد. طاقة نظيفة وصفاء ذهني كامل.',
+    tags: ['vegan', 'ceremonial', 'iced'],
+    tags_ar: ['نباتي', 'فاخر', 'مثلج'],
   },
   {
     id: '6',
     name: 'Burnt Honey Latte',
+    name_ar: 'لاتيه العسل المحروق',
     category: 'Coffee',
+    category_ar: 'قهوة',
     price: 7.5,
+    badge: null,
     promo_flag: false,
     image_url: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80',
     images: [
@@ -125,17 +166,20 @@ const PRODUCTS: Product[] = [
       'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80',
     ],
     description:
-      'Our house espresso blended with warm caramelised honey syrup and steamed whole milk. A subtle bitterness that opens into golden sweetness — your new morning ritual.',
+      'House espresso with warm caramelised honey syrup and steamed whole milk. Subtle bitterness opening into golden sweetness.',
+    description_ar:
+      'إسبريسو البيت مع شراب عسل مكرمل وحليب مبخر. مرارة خفيفة تتحول إلى حلاوة ذهبية — روتينك الصباحي الجديد.',
     tags: ['sweet', 'warm', 'seasonal'],
+    tags_ar: ['حلو', 'دافئ', 'موسمي'],
   },
 ];
 
 export const CATEGORIES = [
-  { id: 'all',     name: 'All',     icon: '✦' },
-  { id: 'coffee',  name: 'Coffee',  icon: '☕' },
-  { id: 'dessert', name: 'Dessert', icon: '🍰' },
-  { id: 'brunch',  name: 'Brunch',  icon: '🍳' },
-  { id: 'tea',     name: 'Tea',     icon: '🍵' },
+  { id: 'all',     name: 'All',     name_ar: 'الكل',     icon: '✦' },
+  { id: 'coffee',  name: 'Coffee',  name_ar: 'قهوة',     icon: '☕' },
+  { id: 'dessert', name: 'Dessert', name_ar: 'حلويات',   icon: '🍰' },
+  { id: 'brunch',  name: 'Brunch',  name_ar: 'فطور',     icon: '🍳' },
+  { id: 'tea',     name: 'Tea',     name_ar: 'شاي',      icon: '🍵' },
 ];
 
 export const MockDB = {
@@ -160,7 +204,12 @@ export const MockDB = {
 
   addSpin: (userId: string, result: string) => {
     const spins = MockDB.getSpins(userId);
-    const newSpin = { id: Math.random().toString(36).substr(2, 9), user_id: userId, result, timestamp: new Date().toISOString() };
+    const newSpin = {
+      id: Math.random().toString(36).substr(2, 9),
+      user_id: userId,
+      result,
+      timestamp: new Date().toISOString(),
+    };
     localStorage.setItem(`spins_${userId}`, JSON.stringify([...spins, newSpin]));
     return newSpin;
   },
@@ -180,5 +229,5 @@ export const MockDB = {
     }
     localStorage.setItem(`loyalty_${userId}`, JSON.stringify(card));
     return card;
-  }
+  },
 };

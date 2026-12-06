@@ -1,155 +1,444 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-/* ─────────────────────────────────────────────────────────
-   DESIGN TOKENS  (Swiss-Meets-Gourmet Fast Casual)
-───────────────────────────────────────────────────────── */
 @theme {
-  /* Palette */
-  --color-chili:        #C8102E;   /* Primary accent — intense chili red */
-  --color-chili-dark:   #9E0C23;   /* Pressed / dark variant */
-  --color-chili-light:  #F5D0D5;   /* Tint for badges / callouts */
-  --color-dough:        #F5F0E8;   /* Background — warm sesame/dough off-white */
-  --color-dough-dark:   #EDE8DF;   /* Slightly darker dough for section headers */
-  --color-charcoal:     #1A1A1A;   /* Deep charcoal heading text */
-  --color-ink:          #2C2C2C;   /* Body text */
-  --color-stone:        #6B6560;   /* Muted / meta text */
-  --color-ghost:        #D4CECC;   /* Dividers, borders */
-  --color-paper:        #FDFAF6;   /* Card / modal surface */
-  --color-inverse:      #FFFFFF;   /* Text on dark surfaces */
-  --color-amber:        #F59E0B;   /* Accent yellow (pictured-with badges) */
+  /* ── Core Brand Palette (GROSHEV Editorial Dark) ── */
+  --color-brand-red:       #E85A2A;
+  --color-brand-red-dim:   rgba(232,90,42,0.14);
+  --color-brand-red-dark:  #B8421B;
+  --color-brand-amber:     #E85A2A;
+  --color-brand-amber-dim: rgba(232,90,42,0.12);
 
-  /* Legacy aliases so nothing breaks */
-  --color-primary:        var(--color-chili);
-  --color-primary-dark:   var(--color-chili-dark);
-  --color-accent-yellow:  var(--color-amber);
-  --color-paper-white:    var(--color-paper);
-  --color-off-white:      var(--color-dough);
-  --color-text-heading:   var(--color-charcoal);
-  --color-text-body:      var(--color-ink);
-  --color-text-muted:     var(--color-stone);
-  --color-text-inverse:   var(--color-inverse);
+  /* ── Surface Palette ── */
+  --color-menu-bg:      #080808;
+  --color-menu-paper:   #111111;
+  --color-menu-dark:    #EAE6E1;
+  --color-menu-gray:    #A8A29C;
+  --color-menu-subtle:  #78736D;
+  --color-menu-border:  rgba(255,255,255,0.08);
+  --color-menu-divider: rgba(255,255,255,0.06);
+  --color-menu-red:     #E85A2A;
 
-  /* Typography */
-  --font-display: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
-  --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono:    'Space Mono', 'Courier New', monospace;
+  /* ── Legacy Compat ── */
+  --color-void:    #080808;
+  --color-charcoal:#111111;
+  --color-ash:     #EAE6E1;
+  --color-ghost:   #A8A29C;
+  --color-muted:   #78736D;
+  --color-crimson: #E85A2A;
+  --color-primary: #E85A2A;
+  --color-primary-dark: #B8421B;
 
-  /* Spacing */
-  --spacing-xs:  4px;
-  --spacing-sm:  8px;
-  --spacing-md:  16px;
-  --spacing-lg:  24px;
-  --spacing-xl:  32px;
+  /* ── Typography: Latin ── */
+  --font-body:    'Inter', 'Helvetica Neue', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
 
-  /* Radii */
-  --radius-sm:   4px;
-  --radius-md:   8px;
-  --radius-lg:   12px;
-  --radius-pill: 9999px;
+  /* ── Typography: Arabic — Tajawal is modern, F&B-friendly, highly legible ── */
+  --font-arabic-body:    'Tajawal', 'Cairo', sans-serif;
+  --font-arabic-display: 'Cairo', 'Tajawal', sans-serif;
+
+  /* ── Modern style compat ── */
+  --color-off-white:      #080808;
+  --color-paper-white:    #111111;
+  --color-text-heading:   #EAE6E1;
+  --color-text-body:      #A8A29C;
+  --color-text-muted:     #78736D;
+  --font-body-modern:     'Inter', sans-serif;
+  --font-display-modern:  'Inter', sans-serif;
+
+  /* ── Shadows ── */
+  --shadow-xs:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-soft: 0 4px 16px -4px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-med:  0 12px 32px -8px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+  --shadow-hard: 0 24px 48px -12px rgba(0,0,0,0.18), 0 8px 16px rgba(0,0,0,0.1);
+
+  /* ── Radii ── */
+  --radius-sm:  0.75rem;
+  --radius-md:  1rem;
+  --radius-lg:  1.5rem;
+  --radius-xl:  2rem;
+  --radius-2xl: 2.5rem;
+  --radius-product: 1.5rem;
+
+  /* ── Motion ── */
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-/* ─────────────────────────────────────────────────────────
-   BASE RESET
-───────────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════
+   GLOBAL RESET & BASE
+   ═══════════════════════════════════════════════════════ */
 @layer base {
   *, *::before, *::after {
+    border-color: var(--color-menu-border);
+    -webkit-tap-highlight-color: transparent;
     box-sizing: border-box;
   }
 
   html {
-    /* Prevents layout shift on modal open */
-    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-dough-dark);
-    color: var(--color-ink);
+    background-color: var(--color-menu-bg);
+    color: var(--color-menu-gray);
     font-family: var(--font-body);
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    margin: 0;
-    padding: 0;
+    overscroll-behavior: none;
   }
 
-  /* Strict 420px mobile container — centred on wider screens */
-  #root {
-    max-width: 420px;
-    margin-inline: auto;
-    background-color: var(--color-paper);
-    min-height: 100dvh;
-    box-shadow: 0 0 80px rgba(0, 0, 0, 0.12);
+  /* ── Arabic typography system ── */
+  :lang(ar) body,
+  [dir="rtl"] body,
+  body.lang-ar {
+    font-family: var(--font-arabic-body);
+    font-size: 1.05em; /* Tajawal reads slightly smaller optically */
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-menu-dark);
+    font-weight: 700;
+    line-height: 1.05;
+  }
+
+  /* Arabic headings use Cairo Bold */
+  :lang(ar) h1, :lang(ar) h2, :lang(ar) h3,
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3,
+  .lang-ar h1, .lang-ar h2, .lang-ar h3,
+  .lang-ar .text-serif-xl, .lang-ar .text-serif-lg {
+    font-family: var(--font-arabic-display);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  /* iOS input zoom prevention */
+  input, textarea, select {
+    font-size: 16px;
+  }
+
+  /* Universal touch targets */
+  button, a[role="button"], [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   CSS LOGICAL PROPERTIES — RTL/LTR AUTO-MIRROR
+   These replace margin-left/right, padding-left/right,
+   left/right, border-left/right, text-align etc.
+   ═══════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Inline flow helpers (logical) ── */
+  .ps-auto  { padding-inline-start: auto; }
+  .pe-auto  { padding-inline-end: auto; }
+  .ms-auto  { margin-inline-start: auto; }
+  .me-auto  { margin-inline-end: auto; }
+
+  .inset-s-0 { inset-inline-start: 0; }
+  .inset-e-0 { inset-inline-end: 0; }
+
+  /* ── Text alignment (mirrors automatically with dir) ── */
+  .text-start { text-align: start; }
+  .text-end   { text-align: end; }
+
+  /* ── Border logical ── */
+  .border-s { border-inline-start-width: 1px; }
+  .border-e { border-inline-end-width: 1px; }
+  .rounded-s-full { border-start-start-radius: 9999px; border-end-start-radius: 9999px; }
+  .rounded-e-full { border-start-end-radius: 9999px; border-end-end-radius: 9999px; }
+
+  /* ── Cards ── */
+  .paper-card {
+    background-color: var(--color-menu-paper);
+    border-radius: var(--radius-product);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-menu-border);
+    transition: box-shadow 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+    will-change: transform;
+  }
+  .paper-card:hover  { box-shadow: var(--shadow-med); transform: translateY(-3px); }
+  .paper-card:active { transform: scale(0.98); box-shadow: var(--shadow-xs); transition-duration: 0.1s; }
+
+  /* ── Wallet card ── */
+  .wallet-card {
+    background: linear-gradient(145deg, #1A0F0B 0%, #2C1810 50%, #1A0F0B 100%);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-hard), inset 0 1px 0 rgba(255,255,255,0.05);
+    overflow: hidden;
     position: relative;
-    isolation: isolate;
+  }
+  .wallet-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(217,35,29,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 50%);
+    pointer-events: none;
   }
 
-  /* Scrollbar suppression */
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  /* ── Buttons ── */
+  .btn-primary {
+    background-color: var(--color-brand-red);
+    color: white;
+    font-weight: 800;
+    border-radius: 999px;
+    padding-block: 0.9rem;
+    padding-inline: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-soft);
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    min-height: 52px;
   }
-}
+  .btn-primary:hover  { background-color: var(--color-brand-red-dark); box-shadow: var(--shadow-med); }
+  .btn-primary:active { transform: scale(0.97); box-shadow: var(--shadow-xs); }
 
-/* ─────────────────────────────────────────────────────────
-   GLOBAL UTILITIES
-───────────────────────────────────────────────────────── */
-@layer utilities {
-  /* Typography helpers */
-  .font-display { font-family: var(--font-display); }
-  .font-body    { font-family: var(--font-body); }
-  .font-mono    { font-family: var(--font-mono); }
-
-  /* Touch press state — replaces hover for mobile UX */
-  .press-scale {
-    transition: transform 80ms ease, opacity 80ms ease;
+  .btn-secondary {
+    background-color: var(--color-menu-dark);
+    color: white;
+    font-weight: 700;
+    border-radius: var(--radius-lg);
+    padding-block: 0.9rem;
+    padding-inline: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    min-height: 52px;
+    transition: all 0.2s ease;
   }
-  .press-scale:active {
-    transform: scale(0.97);
-    opacity: 0.88;
-  }
+  .btn-secondary:active { transform: scale(0.97); }
 
-  /* Horizontal native snap scroll */
-  .snap-scroll-x {
+  .btn-ghost {
+    background-color: var(--color-menu-paper);
+    color: var(--color-menu-dark);
+    font-weight: 600;
+    border-radius: var(--radius-lg);
+    padding-block: 0.875rem;
+    padding-inline: 2rem;
+    border: 1px solid var(--color-menu-border);
+    box-shadow: var(--shadow-xs);
+    min-height: 52px;
+    transition: all 0.2s ease;
+  }
+  .btn-ghost:active { transform: scale(0.97); background-color: var(--color-menu-bg); }
+
+  /* ── Icon button ── */
+  .btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-menu-paper);
+    border: 1px solid var(--color-menu-border);
+    box-shadow: var(--shadow-xs);
     display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
   }
-  .snap-scroll-x > * {
-    scroll-snap-align: start;
-    flex-shrink: 0;
+  .btn-icon:active { transform: scale(0.91); box-shadow: none; }
+
+  /* ── Input ── */
+  .input-field {
+    width: 100%;
+    background-color: var(--color-menu-paper);
+    border: 1.5px solid var(--color-menu-border);
+    border-radius: var(--radius-lg);
+    padding-block: 1rem;
+    padding-inline: 1.25rem;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--color-menu-dark);
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow-xs);
+    min-height: 56px;
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: var(--color-brand-red);
+    box-shadow: 0 0 0 3px var(--color-brand-red-dim), var(--shadow-xs);
+  }
+
+  /* ── Pill badge ── */
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding-block: 0.2rem;
+    padding-inline: 0.65rem;
+    border-radius: 999px;
+    font-size: 0.625rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* ── F&B badge variants ── */
+  .badge-bestseller {
+    background: linear-gradient(135deg, #E8A020, #D9231D);
+    color: white;
+    box-shadow: 0 2px 8px rgba(217,35,29,0.3);
+  }
+  .badge-chefs-pick {
+    background: var(--color-menu-dark);
+    color: white;
+  }
+  .badge-new {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+  }
+  .badge-promo {
+    background: var(--color-brand-red);
+    color: white;
+    box-shadow: 0 2px 8px rgba(217,35,29,0.35);
+  }
+
+  /* ── Scrollbar hide ── */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* ── Glass ── */
+  .glass {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .glass-dark {
+    background: rgba(24,16,12,0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
   }
 }
 
-/* ─────────────────────────────────────────────────────────
-   NEWS TICKER  (pure CSS, no JS)
-───────────────────────────────────────────────────────── */
-@keyframes ticker-scroll {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/* ═══════════════════════════════════════════════════════
+   TYPOGRAPHY UTILITIES
+   ═══════════════════════════════════════════════════════ */
+.text-serif-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 8vw, 3.5rem);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+:lang(ar) .text-serif-xl,
+[dir="rtl"] .text-serif-xl,
+.lang-ar .text-serif-xl {
+  font-family: var(--font-arabic-display);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.15;
 }
 
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker-scroll 28s linear infinite;
-  will-change: transform;
+.text-serif-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+:lang(ar) .text-serif-lg,
+[dir="rtl"] .text-serif-lg,
+.lang-ar .text-serif-lg {
+  font-family: var(--font-arabic-display);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.3;
 }
 
-.ticker-track:hover {
-  animation-play-state: paused;
+.text-label {
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+:lang(ar) .text-label,
+[dir="rtl"] .text-label,
+.lang-ar .text-label {
+  font-family: var(--font-arabic-body);
+  letter-spacing: 0.04em;
+  font-weight: 700;
 }
 
-/* ─────────────────────────────────────────────────────────
-   SPOTLIGHT CARD gradient overlay
-───────────────────────────────────────────────────────── */
-.spotlight-scrim {
-  background: linear-gradient(
-    to top,
-    rgba(26, 26, 26, 0.85) 0%,
-    rgba(26, 26, 26, 0.35) 50%,
-    transparent 100%
-  );
+.text-price {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-menu-dark);
 }
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL INDICATORS
+   ═══════════════════════════════════════════════════════ */
+.scroll-indicator { display: flex; gap: 0.4rem; justify-content: center; align-items: center; }
+.indicator-dot {
+  width: 5px; height: 5px; border-radius: 999px;
+  background-color: rgba(255,255,255,0.4);
+  transition: all 0.3s var(--ease-smooth);
+}
+.indicator-dot.active { background-color: #FFFFFF; width: 18px; }
+
+/* ═══════════════════════════════════════════════════════
+   PAPER TEXTURE
+   ═══════════════════════════════════════════════════════ */
+.bg-grain { position: relative; }
+.bg-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════ */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes pulse-scale { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-scale { animation: pulse-scale 2s ease-in-out infinite; }
+
+/* Shimmer loading skeleton */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(0,0,0,0.04);
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SAFE AREA
+   ═══════════════════════════════════════════════════════ */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top    { padding-top: env(safe-area-inset-top); }

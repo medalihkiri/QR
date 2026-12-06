@@ -1,0 +1,69 @@
+{
+  "landing": {
+    "explore_menu": "القائمة",
+    "premium_menu": "القائمة البريميوم",
+    "modern_menu": "القائمة العصرية",
+    "spin_to_win": "عجلة الحظ",
+    "loyalty_card": "بطاقة الولاء",
+    "pure_taste": "نوكتا • ٢٠٢٤",
+    "concierge": "قائمة الضيوف الرقمية"
+  },
+  "menu": {
+    "welcome_back": "مرحبا،",
+    "daily_brew": "القائمة اليومية",
+    "tailored": "محضّرة طازجة عند الطلب.",
+    "order_now": "اطلب الآن",
+    "go_back": "رجوع",
+    "incl_tax": "شامل الأداء",
+    "offer_ends": "ينتهي في",
+    "featured_now": "المميز",
+    "promo_alarm": "عرض محدود",
+    "special_offer": "عرض",
+    "limited_time": "محدود",
+    "discover": "عرض",
+    "brewing": "جاري التحميل...",
+    "configuration": "الخيارات",
+    "bestseller": "الأكثر مبيعاً",
+    "chefs_pick": "اختيار الشيف",
+    "new": "جديد"
+  },
+  "spin": {
+    "member_access": "الأعضاء",
+    "member_desc": "أدخل رقم هاتفك للتدوير.",
+    "access_wheel": "متابعة",
+    "spin_win": "دور واربح",
+    "test_luck": "دورة كل ٢٤ ساعة",
+    "unlucky": "حاول غداً.",
+    "congratulations": "تم فتح الجائزة.",
+    "done": "تم",
+    "push_spin": "تدوير",
+    "spinning": "جاري التدوير...",
+    "one_spin": "دورة واحدة كل ٢٤ ساعة",
+    "already_spun": "تم استخدام دورة اليوم.",
+    "win_free_coffee": "قهوة مجانية",
+    "win_discount": "خصم فوري",
+    "win_snack": "وجبة خفيفة مجانية",
+    "win_dessert": "تحلية مجانية"
+  },
+  "loyalty": {
+    "sync": "الولاء",
+    "sync_desc": "أدخل رقم هاتفك لعرض البطاقة.",
+    "sync_btn": "فتح البطاقة",
+    "free_cup": "السادسة مجانية",
+    "loyalty_desc": "اجمع ٥ نقاط لقهوة مجانية.",
+    "slot": "نقطة",
+    "reward_unlocked": "المكافأة جاهزة",
+    "show_cashier": "أظهرها عند الدفع",
+    "valid_for": "صالح ١٥ دقيقة",
+    "scanning": "جاري المسح...",
+    "simulate": "تجربة المسح",
+    "each_scan": "إيصال واحد = نقطة واحدة",
+    "vip": "VIP",
+    "progress_label": "التقدم"
+  },
+  "common": {
+    "back": "رجوع",
+    "loading": "جاري التحميل...",
+    "currency": "د.ت"
+  }
+}

@@ -1,59 +1,40 @@
 import type { ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { cn } from '../lib/utils';
 
-interface PrimaryButtonProps {
+interface CyberButtonProps {
   children: ReactNode;
   onClick?: () => void;
   className?: string;
-  /** 'secondary' maps to the ghost style for backward compatibility */
-  variant?: 'primary' | 'outline' | 'ghost' | 'secondary';
-  /** Optional icon rendered before the label */
+  variant?: 'primary' | 'secondary';
   icon?: ReactNode;
   disabled?: boolean;
-  fullWidth?: boolean;
 }
 
-/**
- * PrimaryButton — the single CTA button for the menu app.
- * Designed for touch: min-height 56px, bold Oswald label, active-press feedback.
- * No hover states — this is a pure touch interface.
- */
-export const CyberButton = ({
-  children,
-  onClick,
-  className = '',
-  variant = 'primary',
-  icon,
-  disabled = false,
-  fullWidth = true,
-}: PrimaryButtonProps) => {
-  const base =
-    'inline-flex items-center justify-center gap-2 min-h-[56px] px-6 ' +
-    'font-display font-bold uppercase tracking-widest text-base leading-none ' +
-    'rounded-none border-2 transition-none select-none outline-none ' +
-    'press-scale disabled:opacity-40 disabled:pointer-events-none ' +
-    (fullWidth ? 'w-full ' : '');
-
-  const variants: Record<string, string> = {
-    primary:
-      'bg-chili border-chili text-inverse active:bg-chili-dark active:border-chili-dark',
-    outline:
-      'bg-transparent border-chili text-chili active:bg-chili active:text-inverse',
-    ghost:
-      'bg-transparent border-ghost text-charcoal active:bg-dough',
-    // 'secondary' is a legacy alias for ghost
-    secondary:
-      'bg-transparent border-ghost text-charcoal active:bg-dough',
-  };
-
+export const CyberButton = ({ children, onClick, className, variant = 'primary', icon, disabled }: CyberButtonProps) => {
   return (
-    <button
+    <motion.button
+      whileHover={!disabled ? { scale: 1.02 } : {}}
+      whileTap={!disabled ? { scale: 0.98 } : {}}
       onClick={!disabled ? onClick : undefined}
       disabled={disabled}
-      className={`${base} ${variants[variant]} ${className}`}
-      style={{ letterSpacing: '0.08em' }}
+      className={cn(
+        "cyber-button group w-full disabled:opacity-50 disabled:cursor-not-allowed",
+        variant === 'secondary' && "bg-ash/50 border-ash",
+        className
+      )}
     >
-      {icon && <span className="shrink-0">{icon}</span>}
-      {children}
-    </button>
+      <span className="flex items-center gap-3">
+        {icon}
+        {children}
+      </span>
+      <motion.span
+        initial={{ x: -4, opacity: 0 }}
+        whileHover={{ x: 0, opacity: 1 }}
+        className="text-crimson"
+      >
+        →
+      </motion.span>
+    </motion.button>
   );
 };

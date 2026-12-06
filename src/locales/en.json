@@ -1,0 +1,69 @@
+{
+  "landing": {
+    "explore_menu": "Menu",
+    "premium_menu": "Premium Menu",
+    "modern_menu": "Modern Menu",
+    "spin_to_win": "Spin to Win",
+    "loyalty_card": "Loyalty Card",
+    "pure_taste": "NOCTA • EST. 2024",
+    "concierge": "Digital Guest Menu"
+  },
+  "menu": {
+    "welcome_back": "Welcome,",
+    "daily_brew": "Daily Menu",
+    "tailored": "Freshly prepared to order.",
+    "order_now": "Order",
+    "go_back": "Menu",
+    "incl_tax": "incl. tax",
+    "offer_ends": "Ends in",
+    "featured_now": "Featured",
+    "promo_alarm": "Limited Offer",
+    "special_offer": "Offer",
+    "limited_time": "Limited",
+    "discover": "Open",
+    "brewing": "Loading...",
+    "configuration": "Options",
+    "bestseller": "Bestseller",
+    "chefs_pick": "Chef Pick",
+    "new": "New"
+  },
+  "spin": {
+    "member_access": "MEMBERS",
+    "member_desc": "Enter your phone number to spin.",
+    "access_wheel": "Continue",
+    "spin_win": "SPIN & WIN",
+    "test_luck": "One spin every 24h",
+    "unlucky": "Try again tomorrow.",
+    "congratulations": "Reward unlocked.",
+    "done": "Done",
+    "push_spin": "Spin",
+    "spinning": "Spinning...",
+    "one_spin": "One spin per guest every 24 hours",
+    "already_spun": "Already spun today.",
+    "win_free_coffee": "Free Coffee",
+    "win_discount": "Order Discount",
+    "win_snack": "Free Snack",
+    "win_dessert": "Free Dessert"
+  },
+  "loyalty": {
+    "sync": "LOYALTY",
+    "sync_desc": "Enter your phone to view your card.",
+    "sync_btn": "Open Card",
+    "free_cup": "6th Coffee Free",
+    "loyalty_desc": "Collect 5 stamps for a free coffee.",
+    "slot": "Stamp",
+    "reward_unlocked": "Reward Ready",
+    "show_cashier": "Show at counter",
+    "valid_for": "VALID 15 MIN",
+    "scanning": "Scanning...",
+    "simulate": "Simulate Scan",
+    "each_scan": "1 receipt = 1 stamp",
+    "vip": "VIP",
+    "progress_label": "Progress"
+  },
+  "common": {
+    "back": "Back",
+    "loading": "Loading...",
+    "currency": "TND"
+  }
+}
