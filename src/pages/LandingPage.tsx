@@ -59,14 +59,15 @@ export const LandingPage = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
+  const skipAnim = typeof window !== 'undefined' && window.location.search.includes('instant=1');
 
   return (
     <div className="min-h-[calc(100dvh-64px)] flex flex-col bg-menu-bg overflow-x-hidden">
       {/* ── Hero ── */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={skipAnim ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1] as [number,number,number,number] }}
+        transition={{ duration: skipAnim ? 0 : 0.7, ease: [0.19, 1, 0.22, 1] as [number,number,number,number] }}
         className="flex flex-col items-center pt-10 pb-8 px-6 text-center relative"
       >
         {/* Spotlight glow */}
@@ -76,9 +77,9 @@ export const LandingPage = () => {
         />
 
         <motion.div
-          initial={{ scale: 0.82, opacity: 0 }}
+          initial={skipAnim ? false : { scale: 0.82, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] as [number,number,number,number] }}
+          transition={{ duration: skipAnim ? 0 : 0.6, ease: [0.19, 1, 0.22, 1] as [number,number,number,number] }}
           className="relative w-20 h-20 bg-menu-paper border border-menu-border rounded-[22px] flex items-center justify-center mb-5 shadow-hard mx-auto"
         >
           <span className="font-display font-black text-3xl text-menu-red leading-none">N</span>
@@ -102,7 +103,7 @@ export const LandingPage = () => {
       {/* ── CTA Grid ── */}
       <motion.div
         variants={container}
-        initial="hidden"
+        initial={skipAnim ? 'show' : 'hidden'}
         animate="show"
         className="flex flex-col gap-3 px-5 pb-10"
       >
